@@ -1,6 +1,6 @@
 async function fetchUsers() {
     try {
-        const response = await fetch('https://jsonplaceholder.typicode.com/users');
+        const response = await fetch('https://jsonplaceholder.typicode.com/users'); // запрос для получения данных
         const users = await response.json();
         console.log(users);
         fillTable(users);
@@ -9,11 +9,12 @@ async function fetchUsers() {
     }
 }
 
+// функция заполнения и отображения данных в таблице
 function fillTable(users: any[]) {
-    const table = document.createElement('table');
+    const table = document.createElement('table');   // создание элемента таблица
     table.border = '1px';
-    const headerRow = document.createElement('tr');
-    const headers = ['ID', 'Name', 'Username', 'Email', 'Phone', 'Website'];
+    const headerRow = document.createElement('tr');  
+    const headers = ['ID', 'Name', 'Username', 'Email', 'Phone', 'Website']; // элементы шапки таблицы
 
     headers.forEach((header) => {
         const th = document.createElement('th');
@@ -24,7 +25,7 @@ function fillTable(users: any[]) {
     table.appendChild(headerRow);
 
     users.forEach((user) => {
-        const row = document.createElement('tr');
+        const row = document.createElement('tr'); // строка для каждого user 
         row.innerHTML = `
             <td>${user.id}</td>
             <td>${user.name}</td>
